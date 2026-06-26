@@ -9,7 +9,7 @@ import { BOOKING_URL } from "@/lib/config";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/fleet", label: "Fleet" },
+  { href: "/teardrops", label: "Teardrops" },
   { href: "/blog", label: "Blog" },
   { href: "/reviews", label: "Reviews" },
   { href: "/faq", label: "FAQ" },

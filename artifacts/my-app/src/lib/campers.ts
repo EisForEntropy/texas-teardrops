@@ -1,3 +1,30 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TEARDROPS DATA  —  source of truth for all camper content on the site
+//
+// HOW TO ADD A NEW TEARDROP:
+//   1. Copy an existing entry below and paste it at the end of the `campers` array.
+//   2. Set a unique `id` (lowercase, hyphenated — used as the URL anchor on /teardrops).
+//   3. Fill in all fields. Optional: set a `badge` like "New" or "Off-Grid" or omit it.
+//   4. Replace the `image` URL with a real photo (Unsplash URL or /public/images/your-photo.jpg).
+//   5. Save. The Teardrops page, Fleet Preview section, and all CTAs update automatically.
+//
+// HOW TO EDIT AN EXISTING TEARDROP:
+//   Just find it below and update any field. All pages that reference it update instantly.
+//
+// FIELDS:
+//   id            — unique slug, used as scroll anchor on /teardrops (e.g. "lone-star")
+//   name          — display name shown on all pages (e.g. "The Lone Star")
+//   tagline       — one-line positioning phrase (shown under name)
+//   description   — 2–3 sentence description of this camper's personality / ideal renter
+//   sleeps        — number of guests (typically 2 or 3)
+//   lengthFt      — total length in feet
+//   weightLbs     — dry weight in pounds (helps renters gauge tow vehicle requirements)
+//   pricePerNight — nightly rate in USD (shown on teardrops page and fleet preview)
+//   features      — bullet list of key amenities (aim for 6–9 items)
+//   image         — URL to a high-quality photo (800px+ wide)
+//   badge         — optional call-out label shown on the image card (e.g. "Most Popular")
+// ─────────────────────────────────────────────────────────────────────────────
+
 export interface Camper {
   id: string;
   name: string;
@@ -13,6 +40,7 @@ export interface Camper {
 }
 
 export const campers: Camper[] = [
+  // ── 1. THE LONE STAR ──────────────────────────────────────────────────────
   {
     id: "lone-star",
     name: "The Lone Star",
@@ -37,6 +65,8 @@ export const campers: Camper[] = [
     image:
       "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=800&q=80",
   },
+
+  // ── 2. THE HILL COUNTRY ───────────────────────────────────────────────────
   {
     id: "hill-country",
     name: "The Hill Country",
@@ -62,6 +92,8 @@ export const campers: Camper[] = [
     image:
       "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=800&q=80",
   },
+
+  // ── 3. THE BIG BEND ───────────────────────────────────────────────────────
   {
     id: "big-bend",
     name: "The Big Bend",
@@ -85,6 +117,8 @@ export const campers: Camper[] = [
     image:
       "https://images.unsplash.com/photo-1566438480900-0609be27a4be?w=800&q=80",
   },
+
+  // ── 4. THE BLUEBONNET ─────────────────────────────────────────────────────
   {
     id: "bluebonnet",
     name: "The Bluebonnet",
@@ -107,6 +141,8 @@ export const campers: Camper[] = [
     image:
       "https://images.unsplash.com/photo-1563299796-17596ed6b017?w=800&q=80",
   },
+
+  // ── 5. THE PECOS ──────────────────────────────────────────────────────────
   {
     id: "pecos",
     name: "The Pecos",
@@ -130,6 +166,8 @@ export const campers: Camper[] = [
     image:
       "https://images.unsplash.com/photo-1537905569824-f89f14cceb68?w=800&q=80",
   },
+
+  // ── 6. THE GUADALUPE ──────────────────────────────────────────────────────
   {
     id: "guadalupe",
     name: "The Guadalupe",
@@ -152,4 +190,7 @@ export const campers: Camper[] = [
     image:
       "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80",
   },
+
+  // ── ADD NEW TEARDROPS BELOW THIS LINE ─────────────────────────────────────
+  // Copy any entry above, paste here, give it a unique id, update all fields.
 ];

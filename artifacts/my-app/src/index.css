@@ -2,6 +2,14 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+@font-face {
+  font-family: 'Gros Ventre';
+  src: url('/fonts/GrosVentreBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -157,7 +165,7 @@
   --chart-5: 25 30% 38%;
 
   --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: 'Playfair Display', Georgia, serif;
+  --app-font-serif: 'Gros Ventre', Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: 0.5rem;
 

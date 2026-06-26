@@ -12,23 +12,23 @@ export function FleetPreview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <div>
-            <p className="text-accent text-sm font-semibold tracking-widest uppercase mb-3">
-              Our Fleet
+            <p className="text-accent text-[11px] font-semibold tracking-[0.2em] uppercase mb-3">
+              Our Teardrops
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl font-bold text-foreground">
-              Find your perfect camper
+              Find your perfect teardrop
             </h2>
           </div>
-          <Button asChild variant="outline" className="shrink-0">
-            <Link href="/fleet">
-              View all 6 campers <ArrowRight size={16} className="ml-2" />
+          <Button asChild variant="outline" className="shrink-0 rounded-full">
+            <Link href="/teardrops">
+              View all {campers.length} teardrops <ArrowRight size={16} className="ml-2" />
             </Link>
           </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {featured.map((camper) => (
-            <Link key={camper.id} href={`/fleet#${camper.id}`}>
+            <Link key={camper.id} href={`/teardrops#${camper.id}`}>
               <div className="group rounded-2xl overflow-hidden border border-border bg-card hover:shadow-xl transition-all duration-300 cursor-pointer">
                 <div className="relative h-56 overflow-hidden">
                   <img

@@ -6,14 +6,29 @@ import {
   CONTACT_LOCATION,
   SOCIAL_INSTAGRAM,
   SOCIAL_FACEBOOK,
+  SOCIAL_TIKTOK,
 } from "@/lib/config";
+
+function TikTokIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.75a8.27 8.27 0 0 0 4.84 1.54V6.84a4.85 4.85 0 0 1-1.07-.15z" />
+    </svg>
+  );
+}
 
 const footerNav = [
   {
     heading: "Explore",
     links: [
       { href: "/", label: "Home" },
-      { href: "/fleet", label: "Our Fleet" },
+      { href: "/teardrops", label: "Our Teardrops" },
       { href: "/about", label: "About" },
       { href: "/blog", label: "Blog" },
     ],
@@ -26,6 +41,12 @@ const footerNav = [
       { href: "/contact", label: "Contact" },
     ],
   },
+];
+
+const socials = [
+  { href: SOCIAL_INSTAGRAM, label: "Instagram", icon: <Instagram size={15} style={{ color: "#9a9590" }} /> },
+  { href: SOCIAL_FACEBOOK, label: "Facebook", icon: <Facebook size={15} style={{ color: "#9a9590" }} /> },
+  { href: SOCIAL_TIKTOK, label: "TikTok", icon: <TikTokIcon size={15} /> },
 ];
 
 export function Footer() {
@@ -45,30 +66,21 @@ export function Footer() {
               We handle every detail so you can focus on the adventure.
             </p>
             <div className="flex gap-3 mt-7">
-              <a
-                href={SOCIAL_INSTAGRAM}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-                style={{ backgroundColor: "#1e1c1a" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#2c2926")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#1e1c1a")}
-              >
-                <Instagram size={15} style={{ color: "#9a9590" }} />
-              </a>
-              <a
-                href={SOCIAL_FACEBOOK}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-                style={{ backgroundColor: "#1e1c1a" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#2c2926")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#1e1c1a")}
-              >
-                <Facebook size={15} style={{ color: "#9a9590" }} />
-              </a>
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+                  style={{ backgroundColor: "#1e1c1a", color: "#9a9590" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#2c2926")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#1e1c1a")}
+                >
+                  {s.icon}
+                </a>
+              ))}
             </div>
           </div>
 

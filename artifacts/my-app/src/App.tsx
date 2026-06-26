@@ -22,7 +22,7 @@ function Router() {
       <Navbar />
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/fleet" component={Fleet} />
+        <Route path="/teardrops" component={Fleet} />
         <Route path="/about" component={About} />
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug" component={BlogPost} />

@@ -1,3 +1,47 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// BLOG DATA  —  source of truth for all blog content on the site
+//
+// HOW TO ADD A NEW POST:
+//   1. Add a new object to the `posts` array below.
+//   2. Set a unique `slug` (lowercase, hyphenated — used in the URL /blog/your-slug).
+//   3. Fill in all required fields. `videos` and `playlist` are optional.
+//
+// YOUTUBE EMBEDS:
+//   • Single video in post body: add it as a paragraph starting with [youtube:VIDEO_ID]
+//     e.g.  "[youtube:dQw4w9WgXcQ]" renders an embedded player at that point.
+//   • videos[] array: videos shown in a dedicated "Watch" section below the article.
+//   • playlist: a named playlist of videos shown as a scrollable grid.
+//
+// FIELDS:
+//   slug         — URL-safe identifier (e.g. "big-bend-trip-report")
+//   title        — article title
+//   excerpt      — 1–2 sentence teaser shown on the blog index
+//   date         — ISO date string "YYYY-MM-DD"
+//   readMin      — estimated reading time in minutes
+//   category     — tag label (e.g. "Destinations", "Tips & Advice", "Trip Reports")
+//   image        — hero/thumbnail image URL (800px+ wide)
+//   body         — article body. Supports:
+//                    ## Heading     → renders as <h2>
+//                    **Bold:**      → bold label followed by text
+//                    - List item    → bullet list
+//                    [youtube:ID]   → embedded YouTube player (full width)
+//                    Any other text → paragraph
+//   videos       — optional array of highlighted videos (shown in a "Watch" section)
+//   playlist     — optional named playlist shown as a grid (title + array of videos)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface BlogVideo {
+  youtubeId: string;
+  title: string;
+  description?: string;
+}
+
+export interface BlogPlaylist {
+  title: string;
+  description?: string;
+  videos: BlogVideo[];
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -7,9 +51,12 @@ export interface BlogPost {
   category: string;
   image: string;
   body: string;
+  videos?: BlogVideo[];
+  playlist?: BlogPlaylist;
 }
 
 export const posts: BlogPost[] = [
+  // ── POST 1 ────────────────────────────────────────────────────────────────
   {
     slug: "texas-state-park-camping-guide",
     title: "The Ultimate Texas State Park Camping Guide",
@@ -54,7 +101,30 @@ The Texas coast stretches 367 miles and includes some of the most unspoiled barr
 - **Texas State Parks Pass.** At $70/year, it pays for itself in 4–5 visits.
 
 Traveling with a Texas Teardrops camper means you arrive with a real bed, a full kitchen, and everything you need for comfort — regardless of which park you choose.`,
+    playlist: {
+      title: "Texas State Parks: Video Tour",
+      description: "Get a feel for each region before you go.",
+      videos: [
+        {
+          youtubeId: "3JZ_D3ELwOQ",
+          title: "Enchanted Rock State Natural Area",
+          description: "A complete guide to hiking and camping at this iconic Hill Country landmark.",
+        },
+        {
+          youtubeId: "hHW1oY26kxQ",
+          title: "Big Bend National Park",
+          description: "What to expect on your first trip to West Texas's crown jewel.",
+        },
+        {
+          youtubeId: "ScMzIvxBSi4",
+          title: "Garner State Park: Frio River",
+          description: "Everything you need to know about the most popular campground in Texas.",
+        },
+      ],
+    },
   },
+
+  // ── POST 2 ────────────────────────────────────────────────────────────────
   {
     slug: "teardrop-vs-tent-vs-hotel",
     title: "5 Reasons Teardrop Camping Beats a Tent (and a Hotel)",
@@ -88,7 +158,16 @@ A mid-size SUV or even a large car can tow most teardrop campers. You don't need
 A hotel puts you inside a building. A teardrop puts you at a campsite, under the stars, next to a fire, in the middle of wherever you drove. The sounds, the smells, the air — you get all of that plus a comfortable night's sleep.
 
 The teardrop is the right call for anyone who loves the idea of camping but has been put off by the discomfort. It's also the right call for experienced campers who want to travel lighter and sleep better.`,
+    videos: [
+      {
+        youtubeId: "tbNlMtqrYS0",
+        title: "Inside a Luxury Teardrop Camper",
+        description: "A full walkthrough of a fully outfitted teardrop — kitchen, bed, power systems and all.",
+      },
+    ],
   },
+
+  // ── POST 3 ────────────────────────────────────────────────────────────────
   {
     slug: "big-bend-long-weekend",
     title: "Big Bend on a Long Weekend: What to Know Before You Go",
@@ -138,7 +217,16 @@ If you can't get a park campsite, **Big Bend Ranch State Park** just to the west
 ## The One Thing You Can't Plan
 
 The night sky. Big Bend is one of the darkest places in the lower 48. On a clear night with no moon, the Milky Way is bright enough to cast a shadow. Give yourself at least one night sitting outside with nothing to do but look up. It changes things.`,
+    videos: [
+      {
+        youtubeId: "hHW1oY26kxQ",
+        title: "Big Bend: A Cinematic Guide",
+        description: "Stunning aerial footage and practical tips from a solo week in the park.",
+      },
+    ],
   },
+
+  // ── ADD NEW POSTS BELOW THIS LINE ─────────────────────────────────────────
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

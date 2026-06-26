@@ -39,7 +39,7 @@ export function BookingCTA() {
             variant="outline"
             className="border-primary-foreground/30 text-primary-foreground bg-primary-foreground/10 hover:bg-primary-foreground/20 text-base px-8 py-6"
           >
-            <Link href="/fleet">Explore the Fleet</Link>
+            <Link href="/teardrops">View Our Teardrops</Link>
           </Button>
         </div>
       </div>
