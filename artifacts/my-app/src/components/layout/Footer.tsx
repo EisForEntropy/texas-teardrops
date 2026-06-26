@@ -1,5 +1,13 @@
 import { Link } from "wouter";
 import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_LOCATION,
+  SOCIAL_INSTAGRAM,
+  SOCIAL_FACEBOOK,
+  BOOKING_URL,
+} from "@/lib/config";
 
 export function Footer() {
   return (
@@ -19,7 +27,7 @@ export function Footer() {
             </p>
             <div className="flex gap-4 mt-6">
               <a
-                href="https://instagram.com"
+                href={SOCIAL_INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors"
@@ -28,7 +36,7 @@ export function Footer() {
                 <Instagram size={18} />
               </a>
               <a
-                href="https://facebook.com"
+                href={SOCIAL_FACEBOOK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors"
@@ -69,24 +77,24 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-primary-foreground/75">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
-                <span>Austin, Texas</span>
+                <span>{CONTACT_LOCATION}</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-primary-foreground/75">
                 <Phone size={16} className="shrink-0" />
                 <a
-                  href="tel:+15125550100"
+                  href={`tel:${CONTACT_PHONE.replace(/\D/g, "")}`}
                   className="hover:text-primary-foreground transition-colors"
                 >
-                  (512) 555-0100
+                  {CONTACT_PHONE}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-sm text-primary-foreground/75">
                 <Mail size={16} className="shrink-0" />
                 <a
-                  href="mailto:hello@texasteardrops.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="hover:text-primary-foreground transition-colors"
                 >
-                  hello@texasteardrops.com
+                  {CONTACT_EMAIL}
                 </a>
               </li>
             </ul>

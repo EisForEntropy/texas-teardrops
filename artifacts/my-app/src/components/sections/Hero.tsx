@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Star } from "lucide-react";
+import { BOOKING_URL } from "@/lib/config";
 
 export function Hero() {
   return (
@@ -48,12 +49,12 @@ export function Hero() {
             </Link>
           </Button>
           <Button
-            asChild
             size="lg"
             variant="outline"
             className="border-white/40 text-white bg-white/10 hover:bg-white/20 text-base px-8 py-6"
+            onClick={() => window.open(BOOKING_URL, "_blank")}
           >
-            <Link href="/contact">Reserve a Camper</Link>
+            Reserve a Camper
           </Button>
         </div>
       </div>

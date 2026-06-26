@@ -4,6 +4,7 @@ import { Moon, Sun, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDarkMode } from "@/hooks/use-dark-mode";
 import { cn } from "@/lib/utils";
+import { BOOKING_URL } from "@/lib/config";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -90,7 +91,6 @@ export function Navbar() {
             </button>
 
             <Button
-              asChild
               size="sm"
               className={cn(
                 "hidden md:inline-flex",
@@ -98,8 +98,9 @@ export function Navbar() {
                   ? "bg-white text-primary hover:bg-white/90"
                   : ""
               )}
+              onClick={() => window.open(BOOKING_URL, "_blank")}
             >
-              <Link href="/contact">Book Now</Link>
+              Book Now
             </Button>
 
             <button
@@ -135,8 +136,8 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="mt-3">
-              <Link href="/contact">Book Now</Link>
+            <Button className="mt-3" onClick={() => window.open(BOOKING_URL, "_blank")}>
+              Book Now
             </Button>
           </div>
         </div>

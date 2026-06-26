@@ -1,6 +1,7 @@
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CalendarDays } from "lucide-react";
+import { BOOKING_URL } from "@/lib/config";
+import { Link } from "wouter";
 
 export function BookingCTA() {
   return (
@@ -26,13 +27,11 @@ export function BookingCTA() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button
-            asChild
             size="lg"
             className="bg-accent hover:bg-accent/90 text-accent-foreground text-base px-8 py-6"
+            onClick={() => window.open(BOOKING_URL, "_blank")}
           >
-            <Link href="/contact">
-              Reserve Your Camper <ArrowRight size={18} className="ml-2" />
-            </Link>
+            Reserve Your Camper <ArrowRight size={18} className="ml-2" />
           </Button>
           <Button
             asChild

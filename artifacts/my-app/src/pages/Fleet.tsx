@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { campers } from "@/lib/campers";
 import { Link } from "wouter";
+import { BOOKING_URL } from "@/lib/config";
 
 export default function Fleet() {
   const [location] = useLocation();
@@ -130,10 +131,12 @@ export default function Fleet() {
                         / night
                       </span>
                     </div>
-                    <Button asChild size="lg" className="px-8">
-                      <Link href={`/contact?camper=${camper.id}`}>
-                        Reserve This Camper
-                      </Link>
+                    <Button
+                      size="lg"
+                      className="px-8"
+                      onClick={() => window.open(BOOKING_URL, "_blank")}
+                    >
+                      Reserve This Camper
                     </Button>
                   </div>
                 </div>

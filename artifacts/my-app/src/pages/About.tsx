@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Heart, TreePine, Award } from "lucide-react";
+import { BOOKING_URL } from "@/lib/config";
 
 const values = [
   {

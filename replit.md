@@ -1,44 +1,86 @@
-# [Project name]
+# Texas Teardrops
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Luxury teardrop camper rental website for texasteardrops.com — a premium glamping brand serving the DFW area of Texas.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/my-app run dev` — run the frontend (Vite dev server)
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: Vite + React + TypeScript
+- Styling: Tailwind CSS v4 + shadcn/ui
+- Routing: Wouter
+- Data fetching: TanStack React Query
+- Fonts: Playfair Display (headings) + Inter (body) via Google Fonts
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+```
+artifacts/my-app/
+  src/
+    components/
+      layout/      → Navbar, Footer
+      sections/    → Hero, WhyChooseUs, FleetPreview, Testimonials, BookingCTA
+      ui/          → shadcn/ui primitives
+    pages/         → Home, Fleet, About, Contact, not-found
+    lib/
+      utils.ts     → cn() and shadcn helpers
+      campers.ts   → fleet data (source of truth for all camper content)
+      config.ts    → site-wide constants (BOOKING_URL, etc.)
+    hooks/
+      use-dark-mode.ts → localStorage-backed dark mode toggle
+  public/
+    logo.png       → Texas Teardrops logo
+```
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Booking URL centralized** in `src/lib/config.ts` as `BOOKING_URL`. All "Book Now" / "Reserve" CTAs read from this constant — swap once to update everywhere.
+- **Astro-migration ready** — pages import section components cleanly; no framework-specific state in layout components; data lives in `lib/` not components.
+- **Dark mode** uses a `.dark` class on `<html>` (not `prefers-color-scheme` only) so the toggle works independently; preference persisted in `localStorage` under key `tt-theme`.
+- **Color system** is entirely CSS custom properties in `src/index.css`. All Tailwind color tokens (`bg-primary`, `text-accent`, etc.) resolve through HSL variables — easy to retheme without touching component code.
+- **No backend** — contact form is a UI-only form for now (no submission endpoint). Fleet data is static in `lib/campers.ts`.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Texas Teardrops rents luxury handcrafted teardrop campers across Texas. The site presents the brand story, showcases 6 named campers (with pricing, specs, and features), collects booking inquiries, and routes all direct CTAs to an external booking platform.
+
+## Brand & Design Rules
+
+**Audience:** Affluent couples aged 30–45, high-income professionals who want low-effort, high-comfort glamping. They value aesthetics, convenience, and reassurance.
+
+**Vibe:** Modern, calm, elevated nature-luxury. Premium like high-end Airbnb or boutique hotels — clean, aspirational, trustworthy.
+
+**Color palette:**
+- Primary: Deep hunter green (`hsl(150, 38%, 22%)`)
+- Background: Warm cream/beige (`hsl(38, 30%, 96%)`)
+- Accent: Soft cedar wood tone (`hsl(25, 42%, 52%)`)
+- Dark mode: Deep forest night (`hsl(150, 25%, 7%)` bg)
+
+**Typography:**
+- Headings: Playfair Display (serif, luxury feel)
+- Body: Inter (clean, readable)
+
+**Always prioritize:** delightful UX, fast loading, accessibility, premium feel, easy content updates.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- All "Book Now" / "Reserve" / booking CTAs must link to `BOOKING_URL` from `src/lib/config.ts` (currently a placeholder — swap when booking platform is connected)
+- Tech: Vite + React + TypeScript + Tailwind CSS + shadcn/ui — no exceptions
+- Mobile-first, fully responsive
+- Strong SEO structure — proper heading hierarchy, semantic HTML
+- Code must be easy to migrate to Astro later (no framework lock-in in data/layout layers)
+- Every build/modification must strictly follow the brand and tech direction above
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Tailwind v4 uses `@import "tailwindcss"` not a `tailwind.config.ts` — do not create one
+- CSS variables for colors are in `src/index.css` under `:root` and `.dark` — edit there, not inline
+- Dark mode toggle lives in `use-dark-mode.ts` hook; Navbar imports and renders it
+- `BOOKING_URL` in `src/lib/config.ts` is the single source of truth for all booking links
 
 ## Pointers
 
