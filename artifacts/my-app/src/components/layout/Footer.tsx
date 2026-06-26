@@ -6,93 +6,126 @@ import {
   CONTACT_LOCATION,
   SOCIAL_INSTAGRAM,
   SOCIAL_FACEBOOK,
-  BOOKING_URL,
 } from "@/lib/config";
+
+const footerNav = [
+  {
+    heading: "Explore",
+    links: [
+      { href: "/", label: "Home" },
+      { href: "/fleet", label: "Our Fleet" },
+      { href: "/about", label: "About" },
+      { href: "/blog", label: "Blog" },
+    ],
+  },
+  {
+    heading: "Help",
+    links: [
+      { href: "/reviews", label: "Reviews" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer style={{ backgroundColor: "#100f0d", color: "#e8e4de" }}>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-14">
+          {/* Brand */}
           <div className="lg:col-span-2">
             <img
               src="/logo.png"
               alt="Texas Teardrops"
-              className="h-12 w-auto mb-6 brightness-0 invert"
+              className="h-9 w-auto mb-6 brightness-0 invert opacity-90"
             />
-            <p className="text-primary-foreground/75 text-sm leading-relaxed max-w-sm">
-              Handcrafted teardrop campers for the modern Texas adventurer. We
-              believe the best memories are made outdoors — we just make sure
-              you're comfortable while you make them.
+            <p className="text-sm leading-relaxed max-w-xs" style={{ color: "#9a9590" }}>
+              Luxury teardrop camper rentals for the DFW area and beyond.
+              We handle every detail so you can focus on the adventure.
             </p>
-            <div className="flex gap-4 mt-6">
+            <div className="flex gap-3 mt-7">
               <a
                 href={SOCIAL_INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors"
                 aria-label="Instagram"
+                className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+                style={{ backgroundColor: "#1e1c1a" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#2c2926")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#1e1c1a")}
               >
-                <Instagram size={18} />
+                <Instagram size={15} style={{ color: "#9a9590" }} />
               </a>
               <a
                 href={SOCIAL_FACEBOOK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors"
                 aria-label="Facebook"
+                className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+                style={{ backgroundColor: "#1e1c1a" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#2c2926")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#1e1c1a")}
               >
-                <Facebook size={18} />
+                <Facebook size={15} style={{ color: "#9a9590" }} />
               </a>
             </div>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-sm tracking-widest uppercase mb-6 text-primary-foreground/60">
-              Explore
-            </h4>
-            <ul className="space-y-3">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/fleet", label: "Our Fleet" },
-                { href: "/about", label: "About Us" },
-                { href: "/contact", label: "Contact" },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Nav columns */}
+          {footerNav.map((col) => (
+            <div key={col.heading}>
+              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-5" style={{ color: "#5c5952" }}>
+                {col.heading}
+              </p>
+              <ul className="space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm transition-colors"
+                      style={{ color: "#9a9590" }}
+                      onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#e8e4de")}
+                      onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#9a9590")}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
+          {/* Contact */}
           <div>
-            <h4 className="font-semibold text-sm tracking-widest uppercase mb-6 text-primary-foreground/60">
+            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-5" style={{ color: "#5c5952" }}>
               Contact
-            </h4>
+            </p>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-sm text-primary-foreground/75">
-                <MapPin size={16} className="mt-0.5 shrink-0" />
-                <span>{CONTACT_LOCATION}</span>
+              <li className="flex items-start gap-3">
+                <MapPin size={14} className="mt-0.5 shrink-0" style={{ color: "#5c5952" }} />
+                <span className="text-sm" style={{ color: "#9a9590" }}>{CONTACT_LOCATION}</span>
               </li>
-              <li className="flex items-center gap-3 text-sm text-primary-foreground/75">
-                <Phone size={16} className="shrink-0" />
+              <li className="flex items-center gap-3">
+                <Phone size={14} className="shrink-0" style={{ color: "#5c5952" }} />
                 <a
                   href={`tel:${CONTACT_PHONE.replace(/\D/g, "")}`}
-                  className="hover:text-primary-foreground transition-colors"
+                  className="text-sm transition-colors"
+                  style={{ color: "#9a9590" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#e8e4de")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#9a9590")}
                 >
                   {CONTACT_PHONE}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-sm text-primary-foreground/75">
-                <Mail size={16} className="shrink-0" />
+              <li className="flex items-center gap-3">
+                <Mail size={14} className="shrink-0" style={{ color: "#5c5952" }} />
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="hover:text-primary-foreground transition-colors"
+                  className="text-sm transition-colors"
+                  style={{ color: "#9a9590" }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#e8e4de")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#9a9590")}
                 >
                   {CONTACT_EMAIL}
                 </a>
@@ -101,15 +134,27 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-primary-foreground/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-primary-foreground/50">
-          <p>© {new Date().getFullYear()} Texas Teardrops. All rights reserved.</p>
+        {/* Bottom bar */}
+        <div
+          className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+          style={{ borderTop: "1px solid #1e1c1a" }}
+        >
+          <p className="text-xs" style={{ color: "#4a4742" }}>
+            © {new Date().getFullYear()} Texas Teardrops. All rights reserved.
+          </p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-primary-foreground/80 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-primary-foreground/80 transition-colors">
-              Terms of Service
-            </a>
+            {["Privacy Policy", "Terms of Service"].map((label) => (
+              <a
+                key={label}
+                href="#"
+                className="text-xs transition-colors"
+                style={{ color: "#4a4742" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#9a9590")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#4a4742")}
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
