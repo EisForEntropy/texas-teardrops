@@ -2,13 +2,6 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
-@font-face {
-  font-family: 'Gros Ventre';
-  src: url('/fonts/GrosVentreBold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -167,6 +160,11 @@
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Gros Ventre', Georgia, serif;
   --app-font-mono: Menlo, monospace;
+
+  /* Direct override so Tailwind's var(--font-serif) resolves to our custom font */
+  --font-serif: 'Gros Ventre', Georgia, serif;
+  --font-sans: 'Inter', sans-serif;
+
   --radius: 0.5rem;
 
   --shadow-2xs: 0px 1px 2px 0px rgba(21, 50, 33, 0.06);
